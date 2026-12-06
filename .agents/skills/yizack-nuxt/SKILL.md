@@ -1,0 +1,65 @@
+---
+name: yizack-nuxt
+description: >-
+  Build full-stack Nuxt projects using Yizack's conventions. Use for Vue pages and components,
+  forms, shared TypeScript types, utilities, Nitro API routes, and authentication.
+---
+
+# Yizack's Nuxt conventions
+
+## TypeScript and naming
+
+- Put each new named type or interface in its own `shared/types/<name>.d.ts` file. For example, use
+  `shared/types/user-card-props.d.ts` for `UserCardProps`. Keep custom type definitions out of
+  inline annotations for props, emits, payloads, and other shapes. Let TypeScript infer types where
+  it can. Use `import type` for exported declarations when an import is required.
+- Use kebab-case for TypeScript filenames, including declaration files. Preserve Nuxt's special
+  file-based routing syntax, including dynamic segments and method suffixes.
+- Use PascalCase for Vue filenames outside `app/pages/`, and for class and enum names. Use
+  kebab-case for page filenames. Preserve framework entry filenames such as `app.vue` and
+  `error.vue` and the existing `default.vue` layout.
+- Use camelCase for methods, variables, and prop declarations, such as `saveProfile`, `isSaving`,
+  and `displayName`.
+
+## Vue and Nuxt UI
+
+- Use the Composition API in every Vue file. Start with `<script setup lang="ts">`, then leave one
+  blank line after `</script>` before `<template>`.
+- Use Nuxt and Vue auto-imports wherever available in the current context. Import dependencies
+  explicitly where needed, including framework server utilities from `nuxt/server` in route
+  handlers. Use the auto-imported `z` for Zod schemas.
+- Prefer Nuxt UI components and Tailwind utility classes. When custom styles are necessary, prefer
+  SCSS under `app/assets/scss/`. Keep CSS and SCSS out of Vue template markup, including `style` and
+  `:style` attributes.
+- Centralize recurring Nuxt UI styles in `app/app.config.ts`. Use component theme slots for styles
+  shared across instances, such as `ui.button.slots.base`, `ui.tabs.slots.trigger`, and
+  `ui.dropdownMenu.slots.itemLabel`.
+- Where `typedPages` is enabled, use typed route names for dynamic page parameters. For example, use
+  `useRoute("tracks-track").params.track` to type-check the parameter name.
+- Use one root element per page and wrap page content in `<main>`. A single root supports Nuxt page
+  transitions.
+- When throwing front-end errors, use Nuxt's auto-imported `createError` with `fatal: true`.
+- Prefer `useFormState` from `app/composables/form-state.ts` for form fields. Call it as an
+  auto-import and use its `reset()` method to reset all fields or `reset("fieldName")` to reset
+  specific fields.
+
+## Utilities and server routes
+
+- Put each new standalone helper in its own kebab-case file. Use `app/utils/<name>.ts` for app-only
+  helpers, `server/utils/<name>.ts` for server-only helpers, and `shared/utils/<name>.ts` for
+  helpers used by both.
+- Include the HTTP method in every new endpoint filename under `server/api/` and `server/routes/`.
+  For example, use `server/api/profile.get.ts`, `server/api/profile.patch.ts`, or
+  `server/routes/uploads/[...pathname].get.ts`.
+- Import framework event and request utilities from `nuxt/server` in these handlers, such as
+  `defineEventHandler`, `getRouterParams`, and `createError`. Follow the handler pattern in
+  `server/api/example.get.ts`.
+- Reuse the `ErrorCode` enum in `shared/utils/errors.ts` for HTTP errors. For example, throw
+  `createError({ status: ErrorCode.NOT_FOUND, message })` when a resource is missing.
+- Validate input at the server boundary before using it. Use Zod schemas with `readValidatedBody`
+  for request bodies and `getValidatedQuery` for query parameters. Import both helpers from
+  `nuxt/server`.
+- Keep integration credentials in private `runtimeConfig` and group them by provider. Supply secrets
+  through matching `NUXT_` environment variables and read them with `useRuntimeConfig` in server
+  handlers. Reserve `runtimeConfig.public` for settings the browser needs.
+- Use the `nuxt-auth-utils` module when the app needs authentication utilities.

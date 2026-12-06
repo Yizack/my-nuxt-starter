@@ -1,8 +1,8 @@
 import { subtle } from "node:crypto";
 import { digest } from "ohash";
-import type { H3Event } from "h3";
+import { useRuntimeConfig } from "nuxt/server";
 
-export { z } from "zod";
+export * as z from "zod";
 
 export const hash = (message: string, salt: string) => {
   return digest(message + salt);
@@ -15,8 +15,8 @@ export const toBase64URL = (data: string | ArrayBuffer) => {
   return Buffer.from(data as string | Uint8Array).toString("base64url");
 };
 
-export const generateToken = async (event: H3Event, fields: (unknown)[]) => {
-  const config = useRuntimeConfig(event);
+export const generateToken = async (fields: (string | number | boolean)[]) => {
+  const config = useRuntimeConfig();
   const signature = await subtle.importKey("raw", encoder.encode(config.secure.secret), HMAC_SHA256, false, ["sign"]);
   const hmac = await subtle.sign(HMAC_SHA256.name, signature, encoder.encode(fields.join()));
   return toBase64URL(hmac);

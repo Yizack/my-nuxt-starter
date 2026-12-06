@@ -1,4 +1,6 @@
+import { defineEventHandler } from "nuxt/server";
+
 export default defineEventHandler(async (event) => {
-  console.info("H3Event", event);
+  console.info("RequestEvent", event);
   return { message: "Hello World!" };
 });

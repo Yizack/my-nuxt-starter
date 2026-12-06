@@ -1,9 +1,7 @@
-import { SITE } from "../shared/utils/site";
-import icons from "./icons";
+import { SITE } from "../shared/utils/site.ts";
+import icons from "./icons.ts";
 
 export default defineNuxtConfig({
-  // future: { compatibilityVersion: 5 },
-
   modules: [
     "@nuxt/ui",
     "@nuxt/icon",

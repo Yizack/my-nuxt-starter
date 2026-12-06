@@ -1,12 +1,12 @@
 # my-nuxt-starter
 
-My minimal Nuxt + NuxtHub + Typescript + NuxtUI + Tailwind starter template for creating web apps.
+My minimal Nuxt + NuxtHub + TypeScript + NuxtUI + Tailwind starter template for creating web apps.
 
 ## Features
 
 - PNPM package manager
 - Ready to go straight into coding
-- Typescript ready
+- TypeScript ready
 - My eslint configuration ([`.config/eslint.mjs`](.config/eslint.mjs))
 - NuxtUI module with Tailwind
 - Scroll behavior

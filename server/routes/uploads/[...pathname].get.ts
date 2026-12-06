@@ -1,3 +1,5 @@
+import { defineEventHandler, getRouterParams } from "nuxt/server";
+
 export default defineEventHandler(async (event) => {
   if (!import.meta.dev) {
     throw createError({

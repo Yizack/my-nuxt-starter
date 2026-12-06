@@ -29,35 +29,27 @@ jobs:
     runs-on: ubuntu-latest
 
     steps:
-      - uses: actions/checkout@v6
-      - run: corepack enable
-      - uses: actions/setup-node@v6
+      - uses: actions/checkout@v7
+      - uses: pnpm/setup@v3
         with:
-          node-version: lts/*
-          cache: pnpm
-
-      - name: 📦 Install dependencies
-        run: pnpm install
+          runtime: node@lts
+          cache: true
 
       - name: 🔎 Lint
-        run: pnpm lint
+        run: node --run lint
 
   test:
-    runs-on: ubuntu-latest
+      runs-on: ubuntu-latest
 
-    steps:
-      - uses: actions/checkout@v6
-      - run: corepack enable
-      - uses: actions/setup-node@v6
-        with:
-          node-version: lts/*
-          cache: pnpm
-
-      - name: 📦 Install dependencies
-        run: pnpm install
+      steps:
+        - uses: actions/checkout@v7
+        - uses: pnpm/setup@v3
+          with:
+            runtime: node@lts
+            cache: true
 
       # - name: 🧪 Run test suite
-      # run: pnpm test
+      #   run: pnpm test
 
-      - name: 🧪 Test types
-        run: pnpm test:types
+        - name: 🧪 Test types
+          run: node --run test:types

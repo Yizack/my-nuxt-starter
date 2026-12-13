@@ -54,6 +54,11 @@ description: >-
 - Import framework event and request utilities from `nuxt/server` in these handlers, such as
   `defineEventHandler`, `getRouterParams`, and `createError`. Follow the handler pattern in
   `server/api/example.get.ts`.
+- For server-side requests to internal routes, import `serverFetch` from `nuxt/server`. For
+  external requests, import `$fetch` from `ofetch`.
+- When calling `createError`, prefer `status` for the HTTP status code and `message` for the error
+  description. Avoid the deprecated `statusCode` and `statusMessage` fields. Reserve `statusText`
+  for a short HTTP status phrase.
 - Reuse the `ErrorCode` enum in `shared/utils/errors.ts` for HTTP errors. For example, throw
   `createError({ status: ErrorCode.NOT_FOUND, message })` when a resource is missing.
 - Validate input at the server boundary before using it. Use Zod schemas with `readValidatedBody`

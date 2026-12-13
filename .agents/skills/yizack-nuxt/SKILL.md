@@ -28,6 +28,8 @@ description: >-
 - Use Nuxt and Vue auto-imports wherever available in the current context. Import dependencies
   explicitly where needed, including framework server utilities from `nuxt/server` in route
   handlers. Use the auto-imported `z` for Zod schemas.
+- For client-side tasks, consider utilities from `@vueuse/core` before writing custom reactive or
+  browser logic; prefer them when they simplify the implementation.
 - Prefer Nuxt UI components and Tailwind utility classes. When custom styles are necessary, prefer
   SCSS under `app/assets/scss/`. Keep CSS and SCSS out of Vue template markup, including `style` and
   `:style` attributes.

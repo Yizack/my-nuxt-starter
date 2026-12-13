@@ -38,6 +38,7 @@
     "@nuxthub/core": "^0.10.15",
     "@nuxtjs/color-mode": "^4.2.0",
     "@nuxtjs/sitemap": "^9.3.0",
+    "@vueuse/core": "^15.1.0",
     "drizzle-kit": "^0.31.11",
     "drizzle-orm": "^0.45.4",
     "nuxt": "^4.7.1",

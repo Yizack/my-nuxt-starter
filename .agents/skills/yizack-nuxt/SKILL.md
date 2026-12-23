@@ -30,9 +30,13 @@ description: >-
   handlers. Use the auto-imported `z` for Zod schemas.
 - For client-side tasks, consider utilities from `@vueuse/core` before writing custom reactive or
   browser logic; prefer them when they simplify the implementation.
-- Prefer Nuxt UI components and Tailwind utility classes. When custom styles are necessary, prefer
-  SCSS under `app/assets/scss/`. Keep CSS and SCSS out of Vue template markup, including `style` and
-  `:style` attributes.
+- Prefer Nuxt UI components for common UI patterns. Use Tailwind utility classes directly in Vue
+  template markup by default for layout, spacing, typography, color, responsive behavior, and
+  interaction states whenever they can express the design clearly.
+- Use custom CSS/SCSS only when the design cannot be expressed clearly with Tailwind utilities, or
+  a utility-only solution would be unreasonably complex or hard to maintain. Put custom styles in
+  `app/assets/scss/`.
+- Do not add `<style>` blocks or inline `style`/`:style` attributes to Vue files.
 - Centralize recurring Nuxt UI styles in `app/app.config.ts`. Use component theme slots for styles
   shared across instances, such as `ui.button.slots.base`, `ui.tabs.slots.trigger`, and
   `ui.dropdownMenu.slots.itemLabel`.
